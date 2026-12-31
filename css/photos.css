@@ -66,7 +66,7 @@
 .photo-carousel-footer { padding: .65rem .25rem 0; }
 .photo-carousel-caption p, .photo-viewer-bar p { margin: 0; }
 .photo-controls { display: flex; gap: .35rem; }
-.photo-controls[hidden], .photo-month-picker[hidden], .hero-actions [hidden] { display: none; }
+.photo-controls[hidden], .hero-actions [hidden] { display: none; }
 
 .photo-control {
   width: 2.75rem;
@@ -99,44 +99,63 @@
 
 .photo-control:focus-visible,
 .photo-link:focus-visible,
-.photo-outing summary:focus-visible,
 .photo-carousel-image:focus-visible,
 .album-photo button:focus-visible,
-.photo-month-picker select:focus-visible {
+.photo-outing summary:focus-visible {
   outline: 2px solid var(--mint);
   outline-offset: 3px;
 }
 
 .album-photo button:focus-visible { outline-offset: -4px; }
 
-.photo-month-picker {
-  display: flex;
-  align-items: center;
-  gap: .75rem;
-  margin-bottom: 1rem;
-  color: var(--muted);
+.photo-timeline {
+  position: relative;
+  display: grid;
+  gap: .8rem;
 }
 
-.photo-month-picker select {
-  min-height: 44px;
-  max-width: 100%;
-  padding: .45rem .8rem;
-  color: var(--text);
-  background: var(--bg2);
+.photo-timeline::before {
+  content: "";
+  position: absolute;
+  inset: 1.8rem auto 1.8rem 2.4rem;
+  border-left: 1px dashed var(--green);
+  opacity: .55;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.chapter-heart {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 2.8rem;
+  aspect-ratio: 1;
   border: 1px solid var(--line);
-  border-radius: .65rem;
-  font: inherit;
+  border-radius: 50%;
+  color: var(--mint);
+  background: var(--bg);
 }
 
-.photo-outing { margin-top: .75rem; border-radius: 16px; }
+.photo-outing[open] .chapter-heart {
+  background: var(--mint);
+  color: var(--bg);
+}
+
+.chapter-heading strong, .chapter-heading span { display: block; }
+.chapter-heading strong { font: 1.4rem Georgia, serif; color: var(--text); }
+.chapter-heading span { color: var(--muted); font-size: .86rem; font-weight: 400; }
+
+.photo-outing { position: relative; border-radius: 16px; }
 
 .photo-outing summary {
   display: grid;
-  grid-template-columns: 1fr auto auto;
+  grid-template-columns: auto 1fr auto;
   gap: .65rem;
   align-items: center;
   padding: .8rem 1rem;
   border-radius: 15px;
+  position: relative;
   font-weight: 700;
   cursor: pointer;
   list-style: none;
@@ -145,9 +164,12 @@
 .photo-outing summary::-webkit-details-marker { display: none; }
 .photo-outing summary::after { content: ""; width: .45rem; height: .45rem; border: solid var(--mint); border-width: 0 1px 1px 0; transform: rotate(45deg); margin: 0 .2rem .2rem; }
 .photo-outing[open] summary::after { transform: rotate(225deg); margin-bottom: -.25rem; }
-.photo-outing summary span + span { font-size: .84rem; color: var(--muted); font-weight: 400; }
 
 .album-grid {
+  position: relative;
+  z-index: 2;
+  background: var(--bg2);
+  border-radius: 0 0 16px 16px;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
   gap: .8rem;

@@ -1,8 +1,5 @@
 (() => {
-  const photosByMonth = new Map();
-  const monthLabel = new Intl.DateTimeFormat("es", { month: "long", year: "numeric", timeZone: "UTC" });
-  const monthSelect = document.querySelector("#photo-month");
-  const outingsContainer = document.querySelector("#photo-outings");
+  const album = document.querySelector("#photo-album");
   const cardTemplate = document.querySelector("#photo-card-template");
   const viewer = document.querySelector("#photo-viewer");
   const viewerImage = viewer.querySelector("img");
@@ -22,16 +19,8 @@
   let inView = false;
   let hovering = false;
 
-  for (const outing of photoOutings) {
-    if (!photosByMonth.has(outing.month)) photosByMonth.set(outing.month, []);
-    photosByMonth.get(outing.month).push(outing);
-  }
-
-  const months = [...photosByMonth.keys()].sort((first, second) =>
-    (second || "").localeCompare(first || "")
-  );
-  const slides = months.flatMap(month =>
-    photosByMonth.get(month).flatMap(outing => outing.photos)
+  const slides = photoChapters.flatMap(chapter =>
+    chapter.photos.map(photo => ({ ...photo, month: chapter.month }))
   );
   if (!slides.length) {
     document.querySelector("#fotos").hidden = true;
@@ -62,24 +51,31 @@
     viewer.showModal();
   }
 
-  function renderOutings(month) {
-    const sections = photosByMonth.get(month).map((outing, index) => {
+  function renderChapters() {
+    const sections = photoChapters.map((chapter, index) => {
       const section = document.createElement("details");
       section.className = "photo-outing";
-      section.name = "album-outings";
+      section.name = "album-chapters";
       section.open = index === 0;
 
       const summary = document.createElement("summary");
+      const heart = document.createElement("span");
+      heart.className = "chapter-heart";
+      heart.setAttribute("aria-hidden", "true");
+      heart.textContent = "♥";
+      const heading = document.createElement("span");
+      heading.className = "chapter-heading";
+      const month = document.createElement("strong");
+      month.textContent = chapter.month;
       const title = document.createElement("span");
-      const count = document.createElement("span");
-      title.textContent = outing.title;
-      count.textContent = outing.photos.length === 1 ? "1 foto" : `${outing.photos.length} fotos`;
-      summary.append(title, count);
+      title.textContent = chapter.title;
+      heading.append(month, title);
+      summary.append(heart, heading);
 
       const grid = document.createElement("div");
       grid.className = "album-grid";
 
-      for (const photo of outing.photos) {
+      for (const photo of chapter.photos) {
         const card = cardTemplate.content.cloneNode(true);
         const button = card.querySelector("button");
         showImage(card.querySelector("img"), photo);
@@ -97,23 +93,17 @@
       return section;
     });
 
-    outingsContainer.replaceChildren(...sections);
+    album.replaceChildren(...sections);
   }
 
-  for (const month of months) {
-    const label = month ? monthLabel.format(new Date(`${month}-01T00:00:00Z`)) : "Mes por confirmar";
-    monthSelect.add(new Option(label.charAt(0).toLocaleUpperCase("es") + label.slice(1), month || ""));
-  }
-  monthSelect.closest(".photo-month-picker").hidden = false;
-  monthSelect.addEventListener("change", () => renderOutings(monthSelect.value || null));
-  renderOutings(months[0]);
+  renderChapters();
 
   function showSlide(index) {
     activeIndex = (index + slides.length) % slides.length;
     const photo = slides[activeIndex];
     showImage(slideImage, photo);
     slideButton.setAttribute("aria-label", `Ampliar foto: ${photo.title}`);
-    slideCaption.textContent = `${activeIndex + 1} / ${slides.length} · ${photo.title}`;
+    slideCaption.textContent = `${activeIndex + 1} / ${slides.length} · ${photo.month} · ${photo.title}`;
     setDownload(slideDownload, photo);
   }
 
