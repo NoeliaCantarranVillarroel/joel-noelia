@@ -1,11 +1,11 @@
 # Joel & Noelia 💚
 
-Página web creada para celebrar nuestros 4 meses.
+Página de Joel y Noelia para guardar su historia y sus recuerdos.
 
 ## Contenido
 
 - Nuestra historia
-- 4 meses, 4 razones
+- Lo que valoro de ti
 - Recuerdos
 - Canciones dedicadas
 - Nuestro futuro

@@ -19,9 +19,7 @@
   let inView = false;
   let hovering = false;
 
-  const slides = photoChapters.flatMap(chapter =>
-    chapter.photos.map(photo => ({ ...photo, month: chapter.month }))
-  );
+  const slides = photoChapters.flatMap(chapter => chapter.photos);
   if (!slides.length) {
     document.querySelector("#fotos").hidden = true;
     document.querySelector(".hero-actions a[href='#fotos']").hidden = true;
@@ -103,7 +101,7 @@
     const photo = slides[activeIndex];
     showImage(slideImage, photo);
     slideButton.setAttribute("aria-label", `Ampliar foto: ${photo.title}`);
-    slideCaption.textContent = `${activeIndex + 1} / ${slides.length} · ${photo.month} · ${photo.title}`;
+    slideCaption.textContent = photo.title;
     setDownload(slideDownload, photo);
   }
 

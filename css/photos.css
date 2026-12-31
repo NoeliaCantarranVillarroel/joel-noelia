@@ -65,6 +65,7 @@
 
 .photo-carousel-footer { padding: .65rem .25rem 0; }
 .photo-carousel-caption p, .photo-viewer-bar p { margin: 0; }
+.photo-carousel-caption { display: flex; align-items: center; gap: .65rem; }
 .photo-controls { display: flex; gap: .35rem; }
 .photo-controls[hidden], .hero-actions [hidden] { display: none; }
 
@@ -97,7 +98,20 @@
 
 .photo-link:hover { text-decoration-color: currentColor; }
 
+.photo-download {
+  display: inline-grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--mint);
+}
+
+.photo-download:hover { background: #153731; }
+
 .photo-control:focus-visible,
+.photo-download:focus-visible,
 .photo-link:focus-visible,
 .photo-carousel-image:focus-visible,
 .album-photo button:focus-visible,
