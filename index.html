@@ -30,9 +30,14 @@
 
   <main>
     <section id="inicio" class="hero">
-      <img src="assets/images/recuerdo-14.webp" class="hero-bg" alt="Una noche especial en Cochabamba">
+      <img src="assets/images/mes-05-30.png" class="hero-bg" alt="La laguna Corani en la hora azul">
       <div class="overlay"></div>
       <div class="hero-content reveal">
+        <div class="hero-signature" aria-hidden="true">
+          <span class="hero-initial">J</span>
+          <div class="hero-photo-heart"></div>
+          <span class="hero-initial">N</span>
+        </div>
         <span class="eyebrow">16 · 08 · 2026</span>
         <h1>Joel <span>&</span> Noelia</h1>
         <h2>Un futuro tan nuestro que nadie lo entienda</h2>
@@ -56,19 +61,32 @@
     <section id="fotos" class="section photo-feature" aria-labelledby="photo-feature-title">
       <div class="photo-feature-copy">
         <h2 id="photo-feature-title">Nuestro álbum</h2>
-        <a class="photo-link" href="#recuerdos">Recorrer el álbum por mes <span aria-hidden="true">↓</span></a>
+        <p class="photo-feature-line">A veces una foto me devuelve a un día que quisiera vivir contigo otra vez.</p>
       </div>
       <div class="photo-carousel" role="group" aria-roledescription="carrusel" aria-label="Fotos de Joel y Noelia">
-        <button class="photo-carousel-image" type="button" aria-label="Ampliar foto">
-          <img alt="">
-        </button>
+        <div class="photo-carousel-stage">
+          <img class="photo-carousel-edge" id="preview-far-previous" alt="">
+          <img class="photo-carousel-edge" id="preview-far-next" alt="">
+          <button class="photo-carousel-neighbor" id="preview-previous" type="button" aria-label="Mostrar foto anterior">
+            <img alt="">
+          </button>
+          <button class="photo-carousel-image" type="button" aria-label="Ampliar foto">
+            <img alt="">
+            <span id="slide-video-marker" class="slide-video-marker" aria-hidden="true" hidden>▶</span>
+            <span class="photo-carousel-caption">
+              <span aria-hidden="true">♥</span>
+              <span><span id="slide-caption" aria-live="off"></span><span id="slide-note" hidden></span></span>
+            </span>
+          </button>
+          <button class="photo-carousel-neighbor" id="preview-next" type="button" aria-label="Mostrar foto siguiente">
+            <img alt="">
+          </button>
+        </div>
         <div class="photo-carousel-footer">
-          <div class="photo-carousel-caption">
-            <p id="slide-caption" aria-live="off"></p>
-            <a id="slide-download" class="photo-download" download><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4"/></svg></a>
-          </div>
           <div class="photo-controls">
+            <button class="photo-control" id="slide-previous" type="button" aria-label="Foto anterior">←</button>
             <button class="photo-control" id="slide-play" type="button" aria-label="Pausar carrusel">Ⅱ</button>
+            <button class="photo-control" id="slide-next" type="button" aria-label="Foto siguiente">→</button>
           </div>
         </div>
       </div>
@@ -83,7 +101,7 @@
 
       <div class="story-row reveal reveal-left">
         <div class="story-photo portrait">
-          <img src="assets/images/recuerdo-01.webp" alt="Un árbol navideño iluminado junto a una estatua">
+          <img src="assets/images/mes-05-15.png" alt="Joel y Noelia muy cerca, sentados en un tronco junto a Corani" loading="lazy" decoding="async">
         </div>
         <div class="story-text">
           <span>01</span>
@@ -94,7 +112,7 @@
 
       <div class="story-row reverse reveal reveal-right">
         <div class="story-photo">
-          <img src="assets/images/recuerdo-03.webp" alt="Una fuente al aire libre">
+          <img src="assets/images/mes-05-16.png" alt="Joel abrazando a Noelia en un tronco entre los pinos" loading="lazy" decoding="async">
         </div>
         <div class="story-text">
           <span>02</span>
@@ -105,7 +123,7 @@
 
       <div class="story-row reveal reveal-left">
         <div class="story-photo">
-          <img src="assets/images/recuerdo-04.webp" alt="Dos manos entrelazadas al sol">
+          <img src="assets/images/mes-05-01.png" alt="Dos manos formando un corazón en el mirador de Tunari" loading="lazy" decoding="async">
         </div>
         <div class="story-text">
           <span>03</span>
@@ -139,7 +157,7 @@
       </div>
 
       <div class="hands-feature reveal reveal-up">
-        <img src="assets/images/recuerdo-02.webp" alt="Las manos de Joel y Noelia">
+        <img src="assets/images/mes-05-27.png" alt="Las manos de Joel y Noelia entrelazadas, con sus pulseras roja y verde" loading="lazy" decoding="async">
         <div>
           <span class="eyebrow">UN DETALLE QUE QUIERO GUARDAR</span>
           <h3>Entre tantas casualidades, terminé encontrando tu mano.</h3>
@@ -155,6 +173,10 @@
         <p>Hay fotos que no necesitan explicación. Basta mirarlas para volver por un momento a ese día.</p>
       </div>
 
+      <div class="album-tools">
+        <button id="album-download-all" type="button" class="photo-download"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4"/></svg> <span>Descargar todo</span></button>
+      </div>
+      <p id="album-download-status" role="status"></p>
       <div id="photo-album" class="photo-timeline"></div>
     </section>
 
@@ -282,7 +304,7 @@
     </section>
 
 <section id="futuro" class="future">
-      <img src="assets/images/recuerdo-13.webp" class="future-bg" alt="Dos personas sentadas con jeans y zapatillas">
+      <img src="assets/images/mes-05-36.png" class="future-bg" alt="La laguna Corani bajo las nubes" loading="lazy" decoding="async">
       <div class="overlay"></div>
       <div class="future-content reveal">
         <span class="eyebrow">LO QUE VIENE</span>
@@ -408,23 +430,28 @@ Seguir construyendo recuerdos juntos.</code></pre>
 
   <dialog id="photo-viewer" class="photo-viewer" aria-labelledby="viewer-caption">
     <div class="photo-viewer-bar">
-      <p id="viewer-caption"></p>
+      <div><p id="viewer-caption"></p><p id="viewer-note" hidden></p></div>
       <button class="photo-control" id="viewer-close" type="button" aria-label="Cerrar foto" autofocus>×</button>
     </div>
     <img alt="">
-    <a id="viewer-download" class="photo-download" download><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4"/></svg></a>
+    <video controls playsinline preload="metadata" hidden></video>
+
   </dialog>
+  <template id="month-download-template">
+    <button type="button" class="photo-download chapter-download"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4"/></svg></button>
+  </template>
   <template id="photo-card-template">
     <figure class="album-photo">
       <button type="button"><img loading="lazy" decoding="async" alt=""></button>
       <figcaption>
         <p><strong></strong><span></span></p>
-        <a class="photo-download" download><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4"/></svg></a>
+
       </figcaption>
     </figure>
   </template>
   <script src="js/app.js"></script>
   <script src="js/photo-data.js"></script>
+  <script src="js/album-zip.js"></script>
   <script src="js/photos.js"></script>
 </body>
 </html>

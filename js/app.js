@@ -39,8 +39,11 @@ function updateCounter(){
   const now = new Date();
   const diff = Math.max(0, now - START);
 
-  let months = (now.getFullYear()-START.getFullYear())*12 + now.getMonth()-START.getMonth();
-  if(now.getDate() < START.getDate()) months--;
+  const boliviaOffset = 4 * 3600000;
+  const today = new Date(now.getTime() - boliviaOffset);
+  const anniversary = new Date(START.getTime() - boliviaOffset);
+  let months = (today.getUTCFullYear()-anniversary.getUTCFullYear())*12 + today.getUTCMonth()-anniversary.getUTCMonth();
+  if(today.getUTCDate() < anniversary.getUTCDate()) months--;
   months = Math.max(0, months);
 
   const totalDays = Math.floor(diff / 86400000);
