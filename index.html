@@ -7,6 +7,7 @@
   <meta name="description" content="Joel & Noelia — 4 meses de nuestra historia">
   <title>Joel & Noelia — 4 meses 💚</title>
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/photos.css">
 </head>
 <body>
   <div id="loader" class="loader">
@@ -45,7 +46,33 @@
           <div><b id="seconds">0</b><span>segundos</span></div>
         </div>
 
-        <a class="btn" href="#historia">Ver nuestra historia ↓</a>
+        <div class="hero-actions">
+          <a class="btn" href="#fotos">Ver nuestras fotos ↓</a>
+          <a class="photo-link" href="#historia">Nuestra historia</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="fotos" class="section photo-feature" aria-labelledby="photo-feature-title">
+      <div class="photo-feature-copy">
+        <h2 id="photo-feature-title">Nuestro álbum</h2>
+        <a class="photo-link" href="#recuerdos">Ver fotos por mes y salida <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="photo-carousel" role="group" aria-roledescription="carrusel" aria-label="Fotos de Joel y Noelia">
+        <button class="photo-carousel-image" type="button" aria-label="Ampliar foto">
+          <img alt="">
+        </button>
+        <div class="photo-carousel-footer">
+          <div class="photo-carousel-caption">
+            <p id="slide-caption" aria-live="off"></p>
+            <a id="slide-download" class="photo-link" download>Descargar foto <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="photo-controls">
+            <button class="photo-control" id="slide-previous" type="button" aria-label="Foto anterior">←</button>
+            <button class="photo-control" id="slide-play" type="button" aria-label="Pausar carrusel">Ⅱ</button>
+            <button class="photo-control" id="slide-next" type="button" aria-label="Foto siguiente">→</button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -58,7 +85,7 @@
 
       <div class="story-row reveal reveal-left">
         <div class="story-photo portrait">
-          <img src="assets/images/recuerdo-01.webp" alt="Un recuerdo de Joel y Noelia">
+          <img src="assets/images/recuerdo-01.webp" alt="Un árbol navideño iluminado junto a una estatua">
         </div>
         <div class="story-text">
           <span>01</span>
@@ -69,7 +96,7 @@
 
       <div class="story-row reverse reveal reveal-right">
         <div class="story-photo">
-          <img src="assets/images/recuerdo-03.webp" alt="Joel y Noelia compartiendo un momento">
+          <img src="assets/images/recuerdo-03.webp" alt="Una fuente al aire libre">
         </div>
         <div class="story-text">
           <span>02</span>
@@ -80,7 +107,7 @@
 
       <div class="story-row reveal reveal-left">
         <div class="story-photo">
-          <img src="assets/images/recuerdo-04.webp" alt="Un momento compartido">
+          <img src="assets/images/recuerdo-04.webp" alt="Dos manos entrelazadas al sol">
         </div>
         <div class="story-text">
           <span>03</span>
@@ -135,36 +162,12 @@
         <p>Hay fotos que no necesitan explicación. Basta mirarlas para volver por un momento a ese día.</p>
       </div>
 
-      <div class="memory-layout">
-        <figure class="memory-card tall reveal reveal-left">
-          <img src="assets/images/recuerdo-05.webp" alt="Joel caminando">
-          <figcaption><b>Seguir avanzando</b><span>Me gusta verte caminar hacia lo que quieres para tu futuro.</span></figcaption>
-        </figure>
-
-        <figure class="memory-card reveal reveal-up">
-          <img src="assets/images/recuerdo-06.webp" alt="Un paisaje compartido">
-          <figcaption><b>Lugares que ahora significan algo</b><span>Porque algunos paisajes terminan asociados a una persona.</span></figcaption>
-        </figure>
-
-        <figure class="memory-card reveal reveal-up">
-          <img src="assets/images/recuerdo-07.webp" alt="Una salida juntos">
-          <figcaption><b>Salir, caminar, descubrir</b><span>No importa tanto el plan como tener con quién compartirlo.</span></figcaption>
-        </figure>
-
-        <figure class="memory-card wide reveal reveal-right">
-          <img src="assets/images/recuerdo-08.webp" alt="Una vista de la ciudad">
-          <figcaption><b>Nuestra ciudad, nuestros recuerdos</b><span>Mientras todo seguía con su vida, nosotros empezábamos a construir la nuestra.</span></figcaption>
-        </figure>
-
-        <figure class="memory-card reveal reveal-up">
-          <img src="assets/images/recuerdo-09.webp" alt="Una fuente en una salida">
-          <figcaption><b>Momentos sencillos</b><span>De esos que parecen pequeños, pero que después da gusto recordar.</span></figcaption>
-        </figure>
-
-        <figure class="memory-card reveal reveal-up">
-          <img src="assets/images/recuerdo-10.webp" alt="Las sombras de Joel y Noelia">
-          <figcaption><b>Hasta nuestras sombras</b><span>Incluso ellas terminaron apareciendo en nuestra historia.</span></figcaption>
-        </figure>
+      <div id="photo-album">
+        <div class="photo-month-picker" hidden>
+          <label for="photo-month">Mes</label>
+          <select id="photo-month"></select>
+        </div>
+        <div id="photo-outings"></div>
       </div>
     </section>
 
@@ -292,7 +295,7 @@
     </section>
 
 <section id="futuro" class="future">
-      <img src="assets/images/recuerdo-13.webp" class="future-bg" alt="Una vista especial de Cochabamba">
+      <img src="assets/images/recuerdo-13.webp" class="future-bg" alt="Dos personas sentadas con jeans y zapatillas">
       <div class="overlay"></div>
       <div class="future-content reveal">
         <span class="eyebrow">LO QUE VIENE</span>
@@ -416,6 +419,25 @@ Seguir construyendo recuerdos juntos.</code></pre>
     </section>
   </main>
 
+  <dialog id="photo-viewer" class="photo-viewer" aria-labelledby="viewer-caption">
+    <div class="photo-viewer-bar">
+      <p id="viewer-caption"></p>
+      <button class="photo-control" id="viewer-close" type="button" aria-label="Cerrar foto" autofocus>×</button>
+    </div>
+    <img alt="">
+    <a id="viewer-download" class="photo-link" download>Descargar foto <span aria-hidden="true">↓</span></a>
+  </dialog>
+  <template id="photo-card-template">
+    <figure class="album-photo">
+      <button type="button"><img loading="lazy" decoding="async" alt=""></button>
+      <figcaption>
+        <p><strong></strong><span></span></p>
+        <a class="photo-link" download>Descargar <span aria-hidden="true">↓</span></a>
+      </figcaption>
+    </figure>
+  </template>
   <script src="js/app.js"></script>
+  <script src="js/photo-data.js"></script>
+  <script src="js/photos.js"></script>
 </body>
 </html>
