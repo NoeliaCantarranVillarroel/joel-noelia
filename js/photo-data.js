@@ -1,10 +1,8 @@
 const photoChapters = [
   {
     month: "Primer mes",
-    title: "Pulseras y primeros recuerdos",
+    title: "Nuestros primeros recuerdos",
     photos: [
-      { file: "recuerdo-11.webp", title: "Dos pulseras", alt: "Dos muñecas con pulseras sobre las piernas" },
-      { file: "recuerdo-12.webp", title: "Un detalle nuestro", alt: "Dos puños juntos con pulseras" },
       { file: "recuerdo-13.webp", title: "Una pausa juntos", alt: "Dos personas sentadas con jeans y zapatillas" },
       { file: "recuerdo-14.webp", title: "Nuestra ciudad, nuestros recuerdos", alt: "Cochabamba iluminada al anochecer", note: "Mientras todo seguía con su vida, nosotros empezábamos a construir la nuestra." }
     ]
@@ -24,8 +22,10 @@ const photoChapters = [
   },
   {
     month: "Tercer mes",
-    title: "La fuente y nuestras sombras",
+    title: "Pulseras, la fuente y nuestras sombras",
     photos: [
+      { file: "recuerdo-11.webp", title: "Dos pulseras", alt: "Dos muñecas con pulseras sobre las piernas" },
+      { file: "recuerdo-12.webp", title: "Un detalle nuestro", alt: "Dos puños juntos con pulseras" },
       { file: "recuerdo-03.webp", title: "Lugares que ahora significan algo", alt: "Una fuente al aire libre", note: "Porque algunos paisajes terminan asociados a una persona." },
       { file: "recuerdo-10.webp", title: "Hasta nuestras sombras", alt: "Las sombras de Joel y Noelia", note: "Incluso ellas terminaron apareciendo en nuestra historia." }
     ]
