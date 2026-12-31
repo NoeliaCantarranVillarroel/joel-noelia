@@ -131,8 +131,6 @@
   showSlide(0);
   setPlaying(playing);
   carousel.querySelector(".photo-controls").hidden = slides.length === 1;
-  carousel.querySelector("#slide-previous").addEventListener("click", () => stepSlide(-1));
-  carousel.querySelector("#slide-next").addEventListener("click", () => stepSlide(1));
   playButton.addEventListener("click", () => setPlaying(!playing));
   slideButton.addEventListener("click", () => openViewer(slides[activeIndex]));
   carousel.addEventListener("focusin", event => {
